@@ -2,7 +2,8 @@ import { getProjectBySlug, projectsData } from "@/lib/data";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ExternalLink, Activity, Target, Lightbulb, Pickaxe, Github } from "lucide-react";
+import { ArrowLeft, ExternalLink, Activity, Target, Lightbulb, Pickaxe } from "lucide-react";
+import { Icons } from "@/components/icons";
 import { Metadata } from "next";
 
 export async function generateStaticParams() {
@@ -54,11 +55,11 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
 
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center gap-4 mb-16">
-          <a filter="target=_blank" href={project.liveUrl} className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors shadow-sm hover:shadow-md">
+          <a target="_blank" rel="noreferrer" href={project.liveUrl} className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors shadow-sm hover:shadow-md">
             View Live Site <ExternalLink size={18} />
           </a>
-          <a filter="target=_blank" href={project.githubUrl} className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-secondary text-secondary-foreground font-medium border border-border hover:bg-muted transition-colors">
-            <Github size={18} /> View Source Code
+          <a target="_blank" rel="noreferrer" href={project.githubUrl} className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-secondary text-secondary-foreground font-medium border border-border hover:bg-muted transition-colors">
+            <Icons.Github className="w-[18px] h-[18px]" /> View Source Code
           </a>
         </div>
 

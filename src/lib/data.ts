@@ -1,3 +1,5 @@
+import { LayoutTemplate, Code, Gauge } from "lucide-react";
+
 export type Project = {
   id: string;
   slug: string;
@@ -15,6 +17,69 @@ export type Project = {
   results: string[];
   screenshots?: string[]; // Optional additional images
 };
+
+export type Skill = {
+  name: string;
+  level: number;
+};
+
+export type SkillCategory = {
+  category: string;
+  skills: Skill[];
+};
+
+export type Experience = {
+  role: string;
+  company: string;
+  period: string;
+  description: string;
+  techStack: string[];
+};
+
+export type Service = {
+  iconName: "LayoutTemplate" | "Code" | "Gauge";
+  title: string;
+  description: string;
+  price: string;
+  features: string[];
+};
+
+export type Testimonial = {
+  name: string;
+  role: string;
+  content: string;
+  avatar: string;
+  rating: number;
+};
+
+export type Strength = {
+  iconName: "Code2" | "Zap" | "Target" | "Laptop";
+  title: string;
+  description: string;
+};
+
+export const strengthsData: Strength[] = [
+  {
+    iconName: "Code2",
+    title: "Clean Architecture",
+    description: "Building scalable, maintainable architectures using modern design patterns and modular components."
+  },
+  {
+    iconName: "Zap",
+    title: "Performance First",
+    description: "Optimizing load times, reducing bundle sizes, and ensuring smooth 60fps animations."
+  },
+  {
+    iconName: "Target",
+    title: "Problem Solving",
+    description: "Translating complex business requirements into elegant and intuitive technical solutions."
+  },
+  {
+    iconName: "Laptop",
+    title: "Pixel Perfect UI",
+    description: "Extreme attention to detail, matching Figma designs closely with accessible HTML/CSS."
+  }
+];
 
 export const projectsData: Project[] = [
   {
@@ -112,6 +177,118 @@ export const projectsData: Project[] = [
       "Generated vast amounts of organic geographical search traffic via Server Side SEO",
       "Increased daily active use due to hyper-responsive map dragging controls"
     ]
+  }
+];
+
+export const skillsData: SkillCategory[] = [
+  {
+    category: "Frontend",
+    skills: [
+      { name: "React", level: 95 },
+      { name: "Next.js", level: 90 },
+      { name: "JavaScript (ES6+)", level: 95 },
+      { name: "TypeScript", level: 85 },
+      { name: "Redux / Zustand", level: 80 },
+    ]
+  },
+  {
+    category: "Styling & UI",
+    skills: [
+      { name: "Tailwind CSS", level: 95 },
+      { name: "CSS / SCSS", level: 90 },
+      { name: "Framer Motion", level: 75 },
+      { name: "Shadcn UI", level: 90 },
+      { name: "Figma (Design/Handoff)", level: 70 },
+    ]
+  },
+  {
+    category: "Tools & Others",
+    skills: [
+      { name: "Git / GitHub", level: 90 },
+      { name: "REST APIs / GraphQL", level: 85 },
+      { name: "Vercel / Netlify", level: 85 },
+      { name: "Jest / React Testing Lib", level: 70 },
+      { name: "Webpack / Vite", level: 80 },
+    ]
+  }
+];
+
+export const experienceData: Experience[] = [
+  {
+    role: "Senior Frontend Developer",
+    company: "TechNova Solutions",
+    period: "2024 - Present",
+    description: "Leading the frontend architecture for an enterprise SaaS platform. Mentoring junior developers and establishing CI/CD best practices for UI delivery.",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Zustand"]
+  },
+  {
+    role: "Frontend Engineer",
+    company: "Elevate UX",
+    period: "2023 - 2024",
+    description: "Developed and maintained highly interactive e-commerce storefronts. Improved Core Web Vitals by 40% through code splitting and image optimization.",
+    techStack: ["React", "JavaScript", "SCSS", "Redux Toolkit"]
+  },
+  {
+    role: "Web Developer",
+    company: "Creative Studio",
+    period: "2022 - 2023",
+    description: "Built pixel-perfect landing pages and marketing websites. Integrated CMS solutions and improved SEO metrics for client portfolios.",
+    techStack: ["HTML5", "CSS3", "JavaScript", "WordPress"]
+  }
+];
+
+export const servicesData: Service[] = [
+  {
+    iconName: "LayoutTemplate",
+    title: "Landing Page Development",
+    description: "High-converting, visually stunning one-page websites perfect for product launches, events, or marketing campaigns.",
+    price: "From $499",
+    features: ["Responsive Design", "SEO Optimized", "Lead Capture Form", "Framer Motion Animations"]
+  },
+  {
+    iconName: "Code",
+    title: "Business Website Development",
+    description: "Comprehensive multi-page websites tailored for agencies, consultancies, and established businesses.",
+    price: "From $1,499",
+    features: ["CMS Integration", "Custom Domain Setup", "Analytics Dashboard", "Premium UI/UX Design"]
+  },
+  {
+    iconName: "Code",
+    title: "React / Next.js App Development",
+    description: "Complex, data-driven web applications and SaaS portals utilizing modern React architectures.",
+    price: "Custom",
+    features: ["Authentication Flow", "Database Integration", "State Management", "API Development"]
+  },
+  {
+    iconName: "Gauge",
+    title: "Website Performance Optimization",
+    description: "Deep technical audits and refactoring to achieve 90+ Lighthouse scores and sub-second load times.",
+    price: "From $299",
+    features: ["Core Web Vitals Audit", "Image Optimization", "Bundle Size Reduction", "Lazy Loading Implementation"]
+  }
+];
+
+export const testimonialsData: Testimonial[] = [
+  {
+    name: "Sarah Jenkins",
+    role: "Product Manager at TechFlow",
+    content: "Mohit completely transformed our frontend architecture. His attention to detail and deep understanding of Next.js helped us reduce load times by over 40%. A true professional who delivers on his promises.",
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop",
+    rating: 5
+  },
+  {
+    name: "David Chen",
+    role: "Founder, StartupX",
+    content: "Working with Mohit was an absolute pleasure. He didn't just write code; he actively contributed to our product discussions and improved our UI/UX immensely. The final product exceeded our expectations.",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop",
+    rating: 5
+  },
+  {
+    name: "Emily Rodriguez",
+    role: "Lead Designer at Creative Duo",
+    content: "As a designer, it's rare to find developers who actually care about pixel perfection. Mohit nailed every single interaction and animation I designed. His implementation of Framer Motion is top-notch.",
+    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop",
+    rating: 5
   }
 ];
 

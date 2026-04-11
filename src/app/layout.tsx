@@ -15,21 +15,50 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Mohit | Frontend Developer & React Expert",
-  description: "Senior Frontend Developer specializing in high-performance React and Next.js applications. Available for freelance web development and UI/UX engineering.",
-  keywords: ["Frontend Developer India", "React Developer Freelancer", "Next.js Developer", "Web Developer", "UI/UX Engineer", "Freelance Developer"],
+  title: "Mohit | Premium Frontend Developer & React Expert",
+  description: "Senior Frontend Developer specializing in high-performance React and Next.js applications. I build lightning-fast, scalable web solutions with premium UI/UX.",
+  keywords: ["Frontend Developer India", "React Developer Freelancer", "Next.js Specialist", "Tailwind CSS Expert", "UI/UX Engineer", "Freelance Web Developer"],
   authors: [{ name: "Mohit" }],
+  creator: "Mohit",
+  publisher: "Mohit",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   openGraph: {
     title: "Mohit | Premium Frontend Developer",
     description: "I build high-performance React & Next.js applications that drive business value.",
-    type: "website",
+    url: "https://mohit-dev.com",
+    siteName: "Mohit Portfolio",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Mohit | Frontend Developer Portfolio",
+      },
+    ],
     locale: "en_IN",
-    siteName: "Mohit Dev",
+    type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Mohit | Frontend Developer",
-    description: "React & Next.js Specialist available for freelance opportunities.",
+    description: "React & Next.js Specialist building premium web experiences.",
+    images: ["/og-image.png"],
+    creator: "@mohit_dev",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
 };
 
